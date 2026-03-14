@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生情况调查问卷</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="survey-container">
+        <header>
+            <h1>🎓 学生调查问卷</h1>
+            <p>请如实填写以下信息，您的反馈对我们很重要。</p>
+        </header>
+
+        <form action="/submit" method="POST">
+            <div class="form-group">
+                <label for="name">学生姓名</label>
+                <input type="text" id="name" name="name" required placeholder="请输入您的姓名">
+            </div>
+
+            <div class="form-group">
+                <label for="student_id">学号</label>
+                <input type="text" id="student_id" name="student_id" required placeholder="请输入学号">
+            </div>
+
+            <div class="form-group">
+                <label for="major">专业名称</label>
+                <input type="text" id="major" name="major" required placeholder="例如：计算机科学与技术">
+            </div>
+
+            <div class="form-group">
+                <label>学习满意度</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="satisfaction" value="非常满意" required> 非常满意</label>
+                    <label><input type="radio" name="satisfaction" value="比较满意"> 比较满意</label>
+                    <label><input type="radio" name="satisfaction" value="一般"> 一般</label>
+                    <label><input type="radio" name="satisfaction" value="不满意"> 不满意</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="feedback">改进建议 (可选)</label>
+                <textarea id="feedback" name="feedback" rows="4" placeholder="您对学校或课程有什么建议吗？"></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">提交问卷</button>
+        </form>
+
+        {% if message %}
+        <div class="message {{ 'error-message' if error else 'success-message' }}">
+            {{ message }}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
